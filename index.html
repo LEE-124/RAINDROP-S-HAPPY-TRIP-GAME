@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>水循环游戏 - 带计分系统</title>
+    <style>
+        /* 完全保留您原有的所有CSS样式 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            overflow-x: hidden;
+        }
+        
+        /* 首页样式 - 添加姓名输入区域 */
+        #home-screen {
+            width: 100vw;
+            height: 100vh;
+            background-image: url('your-background-image.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+            padding-top: 53vh;
+        }
+        
+        #home-screen h1 {
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* 姓名输入框样式 */
+        #name-input-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #name-input-container label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        #student-name {
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #6e8efb;
+            border-radius: 25px;
+            width: 250px;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        #student-name:focus {
+            border-color: #a777e3;
+            box-shadow: 0 0 10px rgba(167, 119, 227, 0.5);
+        }
+        
+        #name-error {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            height: 20px;
+            visibility: hidden;
+        }
+        
+        /* 统一音乐控制按钮样式 */
+        .music-control-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 228, 225, 0.9);
+            padding: 10px;
+            border-radius: 50px;
+            border: 2px dashed #FF9E7D;
+            z-index: 10;
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #FF9E7D 0%, #FF6B6B 100%);
+            border: none;
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            box-shadow: 
+                0 5px 0 #E05555,
+                inset 0 -3px 10px rgba(255, 255, 255, 0.3),
+                inset 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+            box-shadow: 
+                0 2px 0 #E05555,
+                inset 0 -3px 10px rgba(255, 255, 255, 0.3),
+                inset 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #start-btn {
+            padding: 15px 50px;
+            font-size: 1.8rem;
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            background: linear-gradient(135deg, #f193da 0%, #db0d7e 100%);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 
+                0 15px 0 #ee1280,
+                0 20px 25px rgba(0, 0, 0, 0.2),
+                inset 0 -5px 15px rgba(255, 255, 255, 0.3),
+                inset 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #start-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px 30px 0 0;
+        }
+
+        #start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 20px 0 #E05555,
+                0 25px 30px rgba(0, 0, 0, 0.3),
+                inset 0 -5px 15px rgba(255, 255, 255, 0.3),
+                inset 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #start-btn:active {
+            transform: translateY(10px);
+            box-shadow: 
+                0 5px 0 #E05555,
+                0 10px 15px rgba(0, 0, 0, 0.2),
+                inset 0 -5px 15px rgba(255, 255, 255, 0.3),
+                inset 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 游戏页面样式 */
+        #game-screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* 分数记录页面样式 */
+        #score-screen {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        
+        .score-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .score-header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .score-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        #score-table-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        #score-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        #score-table th, #score-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        #score-table th {
+            background-color: #4facfe;
+            color: white;
+            font-weight: bold;
+        }
+        
+        #score-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        #score-table tr:hover {
+            background-color: #e6f7ff;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #06D6A0 0%, #118AB2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #073B4C;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #073B4C;
+        }
+        
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #073B4C;
+        }
+        
+        /* 放置区域 - 改为两排布局 */
+        #placement-area {
+            position: absolute;
+            top: 48%;
+            left: 46%;
+            transform: translate(-50%, -50%);
+            width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            z-index: 2;
+        }
+        
+        /* 每行容器 */
+        .slot-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            position: relative;
+        }
+
+        /* 单个槽位样式 */
+        .slot {
+            width: 180px;
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* 箭头连接线样式 */
+        .slot-arrow {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
+
+        /* 上排水平箭头（从左到右） */
+        .top-row .slot:not(:last-child) .slot-arrow {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23FF6B6B" d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg>');
+            right: -85px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* 上排最后一个到下行第一个的垂直箭头 */
+        .top-row .slot:last-child .slot-arrow {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23FF6B6B" d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/></svg>');
+            bottom: -55px;
+            left: 60%;
+            transform: translateX(-50%);
+        }
+
+        /* 下排水平箭头（从右到左） */
+        .bottom-row .slot:not(:first-child) .slot-arrow {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23FF6B6B" d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg>');
+            left: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .image-slot {
+            width: 180px;
+            height: 150px;
+            border: 2px dashed #333;
+            background-color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .image-slot img {
+            max-width: 95%;
+            max-height: 95%;
+        }
+        
+        .description-slot {
+            width: 180px;
+            height: 45px;
+            border: 1px solid #333;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            padding: 8px;
+            overflow: auto;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.4;
+            pointer-events: auto;
+            user-select: none;
+            position: relative;
+        }
+        
+        .slot-number {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        /* 右侧选择区域容器 */
+        #selection-panel {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 3;
+        }
+
+        /* 可拖动图片区域 */
+        #draggable-images {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+        
+        .draggable-image {
+            width: 150px;
+            height: 100px;
+            cursor: move;
+            border: 1px solid #333;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .draggable-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .draggable-image img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+        
+        /* 可拖动描述区域 */
+        #draggable-descriptions {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+            max-height: 30vh;
+            overflow-y: auto;
+        }
+        
+        .draggable-description {
+            min-width: 120px;
+            padding: 8px;
+            border: 1px solid #333;
+            background-color: #f9f9f9;
+            cursor: move;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        /* 检查答案按钮 */
+        #check-answer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 4;
+        }
+        
+        #check-answer:hover {
+            background-color: #0b7dda;
+        }
+        
+        /* 结果弹窗 */
+        #result-modal {
+            justify-content: flex-start;
+            padding-top: 5%;
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        #result-content {
+            background: linear-gradient(135deg, #FFD166 0%, #c0f08a 100%);
+            padding: 30px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 80%;
+            border: 5px solid #89ff6b;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.2),
+                inset 0 -10px 30px rgba(255,255,255,0.3);
+            position: relative;
+            animation: bounceIn 0.5s;
+        }
+        
+        #result-content h2 {
+            color: #EF476F;
+            margin: 0 0 15px;
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        #result-content p {
+            color: #118AB2;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        #try-again {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #06D6A0 0%, #118AB2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 0 #073B4C;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #try-again:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #073B4C;
+        }
+
+        #try-again:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #073B4C;
+        }
+
+        #result-content::before {
+            content: "★";
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 3rem;
+            color: #EF476F;
+            animation: spin 2s infinite linear;
+        }
+
+        #result-content::after {
+            content: "❀";
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 2.5rem;
+            color: #06D6A0;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 新增：分数弹窗样式 */
+        #score-modal {
+            display: none;
+            position: fixed;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: slideDown 0.5s ease-out;
+            border: 4px solid #3a86ff;
+        }
+
+        @keyframes slideDown {
+            from { top: 10%; opacity: 0; }
+            to { top: 20%; opacity: 1; }
+        }
+
+        #score-content h2 {
+            color: #ffffff;
+            margin: 0 0 10px;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #score-content p {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin: 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* 新增：语言按钮样式（完全不影响原有样式） */
+        #language-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 20px;
+            border: 2px dashed #FF9E7D;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            background: linear-gradient(135deg, #FFD166 0%, #FF9E7D 100%);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            box-shadow: 0 3px 0 #E05555;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #E05555;
+        }
+
+        .lang-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 #E05555;
+        }
+
+        /* 新增：反馈提示样式 */
+        #feedback-toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            font-size: 4rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        
+        #feedback-toast.show {
+            opacity: 1;
+        }
+        
+        .amazing {
+            color: #4CAF50;
+            animation: pulse 1s;
+        }
+        
+        .ohno {
+            color: #f44336;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translate(-50%, -50%); }
+            20%, 60% { transform: translate(-55%, -50%); }
+            40%, 80% { transform: translate(-45%, -50%); }
+        }
+
+        /* 新增：玩法说明弹窗样式 */
+        #instructions-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #instructions-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        #instructions-content h2 {
+            color: #2196F3;
+            margin-bottom: 15px;
+        }
+
+        #instructions-content ol {
+            text-align: left;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        #understand-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        #understand-btn:hover {
+            background-color: #45a049;
+        }
+
+        @media (max-width: 1024px) { /* iPad */
+        #placement-area {
+            width: 700px !important;
+            transform: scale(0.8);
+            transform-origin: top left;
+        }
+        
+        .slot {
+            width: 150px !important;
+            height: 200px !important;
+        }
+        
+        .image-slot {
+            width: 150px !important;
+            height: 120px !important;
+        }
+        
+        #selection-panel {
+            right: 10px;
+            width: 180px;
+        }
+        
+        .draggable-image {
+            width: 130px;
+            height: 90px;
+        }
+    }
+
+    @media (max-width: 768px) { /* 平板 */
+        /* ... 平板样式代码 ... */
+    }
+
+    @media (max-width: 480px) { /* 手机 */
+        /* ... 手机样式代码 ... */
+    }
+
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-screen">
+        <div class="music-control-container">
+            <button class="music-btn" id="home-play-btn">🎵</button>
+            <button class="music-btn" id="home-pause-btn">🔇</button>
+        </div>
+        
+        <!-- 语言选择按钮 -->
+        <div id="language-buttons">
+            <button class="lang-btn" data-lang="zh">华语</button>
+            <button class="lang-btn" data-lang="en">English</button>
+            <button class="lang-btn" data-lang="ms">Bahasa</button>
+        </div>
+        
+        <!-- 姓名输入区域 -->
+        <div id="name-input-container">
+            <label for="student-name">请输入您的姓名：</label>
+            <input type="text" id="student-name" placeholder="请输入姓名">
+            <div id="name-error">请输入您的姓名</div>
+        </div>
+        
+        <button id="start-btn">开始游戏</button>
+    </div>
+    
+    <!-- 游戏页面 -->
+    <div id="game-screen">
+        <div class="music-control-container">
+            <button class="music-btn" id="play-btn">🎵</button>
+            <button class="music-btn" id="pause-btn">🔇</button>
+        </div>
+        
+        <div id="placement-area"></div>
+        
+        <div id="selection-panel">
+            <div id="draggable-images"></div>
+            <div id="draggable-descriptions"></div>
+        </div>
+        
+        <button id="check-answer">检查答案</button>
+    </div>
+    
+    <!-- 分数记录页面 -->
+    <div id="score-screen">
+        <div class="score-header">
+            <h1>学生成绩记录</h1>
+            <p>以下是参与水循环游戏的学生姓名和得分</p>
+        </div>
+        
+        <div id="score-table-container">
+            <table id="score-table">
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>学生姓名</th>
+                        <th>得分</th>
+                        <th>完成时间</th>
+                    </tr>
+                </thead>
+                <tbody id="score-table-body">
+                    <!-- 成绩数据将通过JavaScript动态添加 -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="play-again-btn" class="action-btn">再玩一次</button>
+            <button id="back-to-home-btn" class="action-btn">返回首页</button>
+        </div>
+    </div>
+    
+    <!-- 玩法说明弹窗 -->
+    <div id="instructions-modal">
+        <div id="instructions-content">
+            <h2>游戏玩法</h2>
+            <ol>
+                <li>将右侧的图片拖到左侧上方的大格子中</li>
+                <li>将右侧的描述也拖到左侧下方的小格子中</li>
+                <li>排列完成后点击"检查答案"按钮</li>
+            </ol>
+            <button id="understand-btn">明白，开始游戏</button>
+        </div>
+    </div>
+    
+    <!-- 分数弹窗 -->
+    <div id="score-modal">
+        <div id="score-content">
+            <h2>得分</h2>
+            <p id="score-display">0/14</p>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div id="result-modal">
+        <div id="result-content">
+            <h2>恭喜！</h2>
+            <p>你正确排列了水循环的所有步骤！</p>
+            <button id="try-again">再玩一次</button>
+        </div>
+    </div>
+
+    <!-- 反馈提示元素 -->
+    <div id="feedback-toast"></div>
+    
+    <audio id="bg-music" loop>
+        <source src="your-music-file.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 音效元素 -->
+    <audio id="correct-sound" src="correct.mp3"></audio>
+    <audio id="wrong-sound" src="wrong.mp3"></audio>
+    
+    <script>
+        // 游戏数据
+        const gameData = {
+            descriptions: [
+                "蒸发",
+                "水蒸气",
+                "凝聚",
+                "云",
+                "下雨",
+                "流入河、湖、海和深入地底",
+                "水循环重新开始"
+            ],
+            correctOrder: [1, 2, 3, 4, 5, 6, 7]
+        };
+        
+        // 获取DOM元素
+        const homeScreen = document.getElementById('home-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const scoreScreen = document.getElementById('score-screen');
+        const startBtn = document.getElementById('start-btn');
+        const studentNameInput = document.getElementById('student-name');
+        const nameError = document.getElementById('name-error');
+        const placementArea = document.getElementById('placement-area');
+        const draggableImages = document.getElementById('draggable-images');
+        const draggableDescriptions = document.getElementById('draggable-descriptions');
+        const checkAnswerBtn = document.getElementById('check-answer');
+        const resultModal = document.getElementById('result-modal');
+        const scoreModal = document.getElementById('score-modal');
+        const scoreDisplay = document.getElementById('score-display');
+        const scoreTableBody = document.getElementById('score-table-body');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        const backToHomeBtn = document.getElementById('back-to-home-btn');
+        const tryAgainBtn = document.getElementById('try-again');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const homePlayBtn = document.getElementById('home-play-btn');
+        const homePauseBtn = document.getElementById('home-pause-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const feedbackToast = document.getElementById('feedback-toast');
+        const correctSound = document.getElementById('correct-sound');
+        const wrongSound = document.getElementById('wrong-sound');
+        const instructionsModal = document.getElementById('instructions-modal');
+        const understandBtn = document.getElementById('understand-btn');
+        
+        let currentImageSlots = [];
+        let currentDescSlots = [];
+        let draggedItem = null;
+        let currentScore = 0;
+        let currentStudentName = '';
+        
+        // 存储学生成绩的数组
+        let studentScores = JSON.parse(localStorage.getItem('waterCycleScores')) || [];
+        
+        // 初始化游戏
+        function initGame() {
+            createSlots();
+            createDraggableImages();
+            createDraggableDescriptions();
+            setupDragEvents();
+            setupTouchEvents();
+        }
+        
+        // 创建槽位
+        function createSlots() {
+            placementArea.innerHTML = '';
+            
+            const topRow = document.createElement('div');
+            topRow.className = 'slot-row top-row';
+            for(let i=1; i<=4; i++) {
+                topRow.appendChild(createSlot(i));
+            }
+            
+            const bottomRow = document.createElement('div');
+            bottomRow.className = 'slot-row bottom-row';
+            for(let i=5; i<=7; i++) {
+                bottomRow.appendChild(createSlot(i));
+            }
+            
+            placementArea.appendChild(topRow);
+            placementArea.appendChild(bottomRow);
+        }
+
+        // 创建单个槽位
+        function createSlot(number) {
+            const imageSlot = document.createElement('div');
+            imageSlot.className = 'image-slot';
+            imageSlot.dataset.slotNumber = number;
+            imageSlot.dataset.filled = 'false';
+            
+            const descSlot = document.createElement('div');
+            descSlot.className = 'description-slot';
+            descSlot.dataset.slotNumber = number;
+            descSlot.dataset.filled = 'false';
+            
+            const slotNumber = document.createElement('div');
+            slotNumber.className = 'slot-number';
+            const displayNumbers = [1, 2, 3, 4, 7, 6, 5];
+            slotNumber.textContent = displayNumbers[number - 1];
+
+            const arrow = document.createElement('div');
+            arrow.className = 'slot-arrow';
+            
+            const slot = document.createElement('div');
+            slot.className = 'slot';
+            
+            slot.appendChild(slotNumber);
+            slot.appendChild(imageSlot);
+            slot.appendChild(descSlot);
+            slot.appendChild(arrow);
+            
+            currentImageSlots.push(imageSlot);
+            currentDescSlots.push(descSlot);
+            
+            return slot;
+        }
+        
+        // 创建可拖动图片
+        function createDraggableImages() {
+            draggableImages.innerHTML = '';
+
+            const randomOrder = Array.from({length: 7}, (_, i) => i + 1)
+                .sort(() => Math.random() - 0.5);
+                
+            randomOrder.forEach(i => {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'draggable-image';
+                imgContainer.draggable = true;
+                imgContainer.dataset.imageNumber = i;
+                
+                const img = document.createElement('img');
+                // 使用占位图片代替实际图片
+                img.src = `water-cycle-${i}.png`;
+                img.alt = `水循环步骤 ${i}`;
+                
+                imgContainer.appendChild(img);
+                draggableImages.appendChild(imgContainer);
+            });
+        }
+        
+        // 创建可拖动描述
+        function createDraggableDescriptions() {
+            draggableDescriptions.innerHTML = '';
+
+            const randomOrder = Array.from({length: 7}, (_, i) => i + 1)
+                .sort(() => Math.random() - 0.5);
+
+            const currentLangData = languageData[currentLanguage];
+            randomOrder.forEach(i => {
+                const descElement = document.createElement('div');
+                descElement.className = 'draggable-description';
+                descElement.draggable = true;
+                descElement.dataset.descNumber = i;
+                descElement.textContent = currentLangData.descriptions[i-1];
+                
+                draggableDescriptions.appendChild(descElement);
+            });
+        }
+        
+        // 设置拖拽事件
+        function setupDragEvents() {
+            document.querySelectorAll('.draggable-image').forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    draggedItem = this;
+                    e.dataTransfer.setData('text/plain', this.dataset.imageNumber);
+                    setTimeout(() => this.style.opacity = '0.4', 0);
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.style.opacity = '1';
+                });
+            });
+            
+            document.querySelectorAll('.draggable-description').forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    draggedItem = this;
+                    e.dataTransfer.setData('text/plain', this.dataset.descNumber);
+                    setTimeout(() => this.style.opacity = '0.4', 0);
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.style.opacity = '1';
+                });
+            });
+            
+            document.querySelectorAll('.image-slot').forEach(slot => {
+                slot.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                });
+                
+                slot.addEventListener('dragenter', function(e) {
+                    e.preventDefault();
+                    if (draggedItem.classList.contains('draggable-image')) {
+                        this.style.backgroundColor = 'rgba(200, 255, 200, 0.7)';
+                    }
+                });
+                
+                slot.addEventListener('dragleave', function() {
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                });
+                
+                slot.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                    
+                    if (draggedItem.classList.contains('draggable-image')) {
+                        this.innerHTML = '';
+                        
+                        const img = document.createElement('img');
+                        img.src = draggedItem.querySelector('img').src;
+                        img.style.maxWidth = '90%';
+                        img.style.maxHeight = '90%';
+                        
+                        this.appendChild(img);
+                        this.dataset.filled = 'true';
+                        this.dataset.imageNumber = draggedItem.dataset.imageNumber;
+                        
+                        const deleteBtn = document.createElement('span');
+                        deleteBtn.textContent = '×';
+                        deleteBtn.style.position = 'absolute';
+                        deleteBtn.style.top = '5px';
+                        deleteBtn.style.right = '5px';
+                        deleteBtn.style.cursor = 'pointer';
+                        deleteBtn.style.fontSize = '1.2rem';
+                        deleteBtn.style.color = 'red';
+                        
+                        deleteBtn.addEventListener('click', function(e) {
+                            e.stopPropagation();
+                            this.parentElement.innerHTML = '';
+                            this.parentElement.dataset.filled = 'false';
+                            this.parentElement.dataset.imageNumber = '';
+                        });
+                        
+                        this.appendChild(deleteBtn);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.description-slot').forEach(slot => {
+                slot.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(200, 255, 200, 0.7)';
+                });
+                
+                slot.addEventListener('dragenter', function(e) {
+                    e.preventDefault();
+                });
+                
+                slot.addEventListener('dragleave', function() {
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+                });
+                
+                slot.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+                    
+                    if (draggedItem.classList.contains('draggable-description')) {
+                        // 清除原有内容但保留删除按钮
+                        const existingDeleteBtn = this.querySelector('span');
+                        this.innerHTML = '';
+                        if (existingDeleteBtn) this.appendChild(existingDeleteBtn);
+                        
+                        // 添加文本内容
+                        const textNode = document.createTextNode(draggedItem.textContent);
+                        this.appendChild(textNode);
+                        
+                        this.dataset.filled = 'true';
+                        this.dataset.descNumber = draggedItem.dataset.descNumber;
+                        
+                        // 添加删除按钮（如果不存在）
+                        if (!existingDeleteBtn) {
+                            const deleteBtn = document.createElement('span');
+                            deleteBtn.textContent = '×';
+                            deleteBtn.style.position = 'absolute';
+                            deleteBtn.style.top = '2px';
+                            deleteBtn.style.right = '2px';
+                            deleteBtn.style.cursor = 'pointer';
+                            deleteBtn.style.fontSize = '0.8rem';
+                            deleteBtn.style.color = 'red';
+                            
+                            deleteBtn.addEventListener('click', function(e) {
+                                e.stopPropagation();
+                                this.parentElement.textContent = '';
+                                this.parentElement.dataset.filled = 'false';
+                                this.parentElement.dataset.descNumber = '';
+                            });
+                            
+                            this.appendChild(deleteBtn);
+                        }
+                    }
+                });
+            });
+        }
+        
+        // 计算分数
+        function calculateScore() {
+            const slotToContentMap = {    
+                1: 1, // 槽位1 → 图片1+描述1
+                2: 2, // 槽位2 → 图片2+描述2
+                3: 3, // 槽位3 → 图片3+描述3
+                4: 4, // 槽位4 → 图片4+描述4
+                5: 7, // 槽位5 → 图片7+描述7
+                6: 6, // 槽位6 → 图片6+描述6
+                7: 5  // 槽位7 → 图片5+描述5
+            };
+            
+            let score = 0;
+            
+            // 检查图片是否正确
+            for(let slotNumber=1; slotNumber<=7; slotNumber++) {
+                const expectedContentNumber = slotToContentMap[slotNumber];
+                const imageSlot = document.querySelector(`.image-slot[data-slot-number="${slotNumber}"]`);
+                
+                if(imageSlot.dataset.filled === 'true' && 
+                   parseInt(imageSlot.dataset.imageNumber) === expectedContentNumber) {
+                    score += 1;
+                }
+            }
+            
+            // 检查描述是否正确
+            for(let slotNumber=1; slotNumber<=7; slotNumber++) {
+                const expectedContentNumber = slotToContentMap[slotNumber];
+                const descSlot = document.querySelector(`.description-slot[data-slot-number="${slotNumber}"]`);
+                
+                if(descSlot.dataset.filled === 'true' && 
+                   parseInt(descSlot.dataset.descNumber) === expectedContentNumber) {
+                    score += 1;
+                }
+            }
+            
+            return score;
+        }
+        
+        // 保存成绩到本地存储
+        function saveScore(name, score) {
+            const newScore = {
+                name: name,
+                score: score,
+                date: new Date().toLocaleString()
+            };
+            
+            // 添加到数组
+            studentScores.push(newScore);
+            
+            // 按分数排序
+            studentScores.sort((a, b) => b.score - a.score);
+            
+            // 保存到本地存储
+            localStorage.setItem('waterCycleScores', JSON.stringify(studentScores));
+        }
+        
+        // 显示成绩页面
+        function showScoreScreen() {
+            gameScreen.style.display = 'none';
+            scoreScreen.style.display = 'block';
+
+            updateInterfaceText(currentLanguage);
+            
+            // 清空表格
+            scoreTableBody.innerHTML = '';
+            
+            // 添加成绩数据
+            studentScores.forEach((score, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${score.name}</td>
+                    <td>${score.score}/14</td>
+                    <td>${score.date}</td>
+                `;
+                
+                scoreTableBody.appendChild(row);
+            });
+        }
+        
+        // 检查答案
+        function checkAnswer() {
+            const slotToContentMap = {    
+                1: 1, // 槽位1 → 图片1+描述1
+                2: 2, // 槽位2 → 图片2+描述2
+                3: 3, // 槽位3 → 图片3+描述3
+                4: 4, // 槽位4 → 图片4+描述4
+                5: 7, // 槽位5 → 图片7+描述7
+                6: 6, // 槽位6 → 图片6+描述6
+                7: 5  // 槽位7 → 图片5+描述5
+            };
+            
+            let allCorrect = true;
+            for(let slotNumber=1; slotNumber<=7; slotNumber++) {
+                const expectedContentNumber = slotToContentMap[slotNumber];
+                const imageSlot = document.querySelector(`.image-slot[data-slot-number="${slotNumber}"]`);
+                const descSlot = document.querySelector(`.description-slot[data-slot-number="${slotNumber}"]`);
+                
+                if(imageSlot.dataset.filled !== 'true' || 
+                   parseInt(imageSlot.dataset.imageNumber) !== expectedContentNumber ||
+                   descSlot.dataset.filled !== 'true' || 
+                   parseInt(descSlot.dataset.descNumber) !== expectedContentNumber) {
+                    allCorrect = false;
+                    break;
+                }
+            }
+
+            // 计算并显示分数
+            currentScore = calculateScore();
+            scoreDisplay.textContent = `${currentScore}/14`;
+            scoreModal.style.display = 'block';
+
+            // 保存成绩
+            saveScore(currentStudentName, currentScore);
+
+            if(allCorrect) {
+                showFeedback("Amazing!", "amazing");
+                correctSound.play();
+                showResult(true);
+            } else {
+                showFeedback("Oh no!", "ohno");
+                wrongSound.play();
+                showResult(false);
+            }
+        }
+
+        // 显示反馈
+        function showFeedback(message, className) {
+            feedbackToast.textContent = message;
+            feedbackToast.className = className;
+            feedbackToast.classList.add('show');
+            
+            setTimeout(() => {
+                feedbackToast.classList.remove('show');
+            }, 2000);
+        }
+        
+        // 显示结果
+        function showResult(isCorrect) {
+            const resultContent = document.getElementById('result-content');
+            const langData = languageData[currentLanguage];
+            
+            if (isCorrect) {
+                resultContent.innerHTML = `
+                    <h2>${langData.correctOrderMsg || '恭喜！'}</h2>
+                    <p>${langData.correctOrderMsg || '你正确排列了水循环的所有步骤！'}</p>
+                    <button id="try-again">${langData.tryAgainBtn || '再玩一次'}</button>
+                `;
+            } else {
+                resultContent.innerHTML = `
+                    <h2>${langData.incorrectOrderMsg || '答案不正确'}</h2>
+                    <p>${langData.incorrectOrderMsg || '请检查你的排列顺序并再试一次。'}</p>
+                    <button id="try-again">${langData.tryAgainBtn || '再试一次'}</button>
+                `;
+            }
+            
+            resultModal.style.display = 'flex';
+            document.getElementById('try-again').addEventListener('click', function() {
+                resetGame();
+                showScoreScreen(); // 显示成绩页面
+            });
+        }
+        
+        // 重置游戏
+        function resetGame() {
+            resultModal.style.display = 'none';
+            scoreModal.style.display = 'none';
+            
+            // 清空所有图片格子
+            currentImageSlots.forEach(slot => {
+                slot.innerHTML = '';
+                slot.dataset.filled = 'false';
+                slot.dataset.imageNumber = '';
+            });
+            
+            // 清空所有说明格子
+            currentDescSlots.forEach(slot => {
+                slot.textContent = '';
+                slot.dataset.filled = 'false';
+                slot.dataset.descNumber = '';
+            });
+            
+            // 重新创建所有可拖动的图片和说明
+            draggableImages.innerHTML = '';
+            draggableDescriptions.innerHTML = '';
+            createDraggableImages();
+            createDraggableDescriptions();
+            
+            // 重新绑定拖拽事件
+            setupDragEvents();
+        }
+        
+        // 多语言数据
+        const languageData = {
+    "zh": {
+        "startBtn": "开始游戏",
+        "correctOrderMsg": "恭喜！你正确排列了水循环的所有步骤！",
+        "incorrectOrderMsg": "答案不正确，请检查顺序再试一次。",
+        "checkAnswerBtn": "检查答案",
+        "tryAgainBtn": "再玩一次",
+        "alertMsg": "请完成所有图片和描述的排列！",
+        "descriptions": [
+            "蒸发",
+            "水蒸气",
+            "凝聚",
+            "云",
+            "下雨",
+            "流入河、湖、海和渗入地底",
+            "水循环重新开始"
+        ],
+        // 新增的玩法说明翻译
+        "instructions": {
+            "title": "游戏玩法",
+            "steps": [
+                "将右侧的图片拖到左侧上方的大格子中",
+                "将右侧的描述也拖到左侧下方的小格子中",
+                "如果想要修改只需点击右上角的打叉",
+                "排列完成后点击\"检查答案\"按钮"
+            ],
+            "button": "明白，开始游戏"
+        },
+        // 新增封面和结果页面翻译
+        "homeScreen": {
+            "title": "水循环游戏",
+            "nameLabel": "请输入您的姓名：",
+            "namePlaceholder": "请输入姓名",
+            "nameError": "请输入您的姓名"
+        },
+        "scoreScreen": {
+            "title": "学生成绩记录",
+            "subtitle": "以下是参与水循环游戏的学生姓名和得分",
+            "playAgain": "再玩一次",
+            "backToHome": "返回首页"
+        }
+
+    },
+    "en": {
+        "startBtn": "Start Game",
+        "correctOrderMsg": "Congratulations! You correctly ordered the water cycle steps!",
+        "incorrectOrderMsg": "Incorrect order, please try again.",
+        "checkAnswerBtn": "Check Answer",
+        "tryAgainBtn": "Play Again",
+        "alertMsg": "Please complete all image and description arrangements!",
+        "descriptions": [
+            "Evaporation",
+            "Water Vapor",
+            "Condensation",
+            "Cloud",
+            "Rain",
+            "Runoff to rivers, lakes, oceans, groundwater)",
+            "Water Cycle Restarts"
+        ],
+        // 新增的玩法说明翻译
+        "instructions": {
+            "title": "How to Play",
+            "steps": [
+                "Drag images from the right to the large slots on the left",
+                "Drag descriptions to the small slots below the images",
+                "If you want to modify it, just click the cross in the upper right corner",
+                "Click \"Check Answer\" when finished"
+            ],
+            "button": "Got it, Start Game"
+        },
+        // 新增封面和结果页面翻译
+        "homeScreen": {
+            "title": "Water Cycle Game",
+            "nameLabel": "Please enter your name:",
+            "namePlaceholder": "Enter your name",
+            "nameError": "Please enter your name"
+        },
+        "scoreScreen": {
+            "title": "Student Score Records",
+            "subtitle": "Below are the names and scores of students who participated in the water cycle game",
+            "playAgain": "Play Again",
+            "backToHome": "Back to Home"
+        }
+    },
+    "ms": {
+        "startBtn": "Mula Main",
+        "correctOrderMsg": "Tahniah! Anda menyusun langkah kitaran air dengan betul!",
+        "incorrectOrderMsg": "Susunan salah, sila cuba lagi.",
+        "checkAnswerBtn": "Semak Jawapan",
+        "tryAgainBtn": "Main Lagi",
+        "alertMsg": "Sila lengkapkan semua susunan imej dan penerangan!",
+        "descriptions": [
+            "Penyejatan",
+            "Wap air",
+            "Kondensasi",
+            "Awan",
+            "Hujan",
+            "Pengaliran air ke sungai, tasik, laut, air tanah)",
+            "Kitaran Air Bermula Semula"
+        ],
+        // 新增的玩法说明翻译
+        "instructions": {
+            "title": "Cara Bermain",
+            "steps": [
+                "Seret pilihan gambar dari kanan ke slot besar di sebelah kiri",
+                "Seret pilihan keterangan ke slot kecil di bawah gambar",
+                "Jika ingin mengubah jawapan, cuma klik tanda pangkah di penjuru kanan sebelah atas",
+                "Klik \"Semak Jawapan\" apabila selesai"
+            ],
+            "button": "Faham, Mula Main"
+        },
+        // 新增封面和结果页面翻译
+        "homeScreen": {
+            "title": "Permainan Kitaran Air",
+            "nameLabel": "Sila masukkan nama anda:",
+            "namePlaceholder": "Masukkan nama",
+            "nameError": "Sila masukkan nama anda"
+        },
+        "scoreScreen": {
+            "title": "Rekod Markah Pelajar",
+            "subtitle": "Berikut adalah nama dan markah pelajar yang menyertai permainan kitaran air",
+            "playAgain": "Main Lagi",
+            "backToHome": "Kembali ke Laman Utama"
+        }
+    }
+};
+        
+        function updateInterfaceText() {
+    const langData = languageData[currentLanguage];
+
+    function setupTouchEvents() {
+    document.querySelectorAll('.draggable-image, .draggable-description').forEach(item => {
+        item.addEventListener('touchstart', function(e) {
+            draggedItem = this;
+            this.style.opacity = '0.4';
+            e.preventDefault();
+        });
+        
+        item.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+    });
+    
+    document.querySelectorAll('.image-slot, .description-slot').forEach(slot => {
+        slot.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+        });
+        
+        slot.addEventListener('touchend', function(e) {
+            if (draggedItem) {
+                if (draggedItem.classList.contains('draggable-image')) {
+                    this.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = draggedItem.querySelector('img').src;
+                    img.style.maxWidth = '90%';
+                    img.style.maxHeight = '90%';
+                    this.appendChild(img);
+                    this.dataset.filled = 'true';
+                    this.dataset.imageNumber = draggedItem.dataset.imageNumber;
+                }
+                draggedItem = null;
+            }
+        });
+    });
+}
+    
+    // 更新首页文本
+    const nameLabel = document.querySelector('#name-input-container label');
+    const nameInput = document.getElementById('student-name');
+    const nameError = document.getElementById('name-error');
+    const startBtn = document.getElementById('start-btn');
+    
+    if (nameLabel) nameLabel.textContent = langData.homeScreen.nameLabel;
+    if (nameInput) nameInput.placeholder = langData.homeScreen.namePlaceholder;
+    if (nameError) nameError.textContent = langData.homeScreen.nameError;
+    if (startBtn) startBtn.textContent = langData.startBtn;
+    
+    // 更新检查答案按钮
+    const checkAnswerBtn = document.getElementById('check-answer');
+    if (checkAnswerBtn) checkAnswerBtn.textContent = langData.checkAnswerBtn;
+    
+    // 更新结果弹窗按钮
+    const tryAgainBtn = document.getElementById('try-again');
+    if (tryAgainBtn) tryAgainBtn.textContent = langData.tryAgainBtn;
+    
+    // 更新成绩页面文本（如果成绩页面已显示）
+    if (scoreScreen.style.display === 'block') {
+        document.querySelector('.score-header h1').textContent = langData.scoreScreen.title;
+        document.querySelector('.score-header p').textContent = langData.scoreScreen.subtitle;
+        document.getElementById('play-again-btn').textContent = langData.scoreScreen.playAgain;
+        document.getElementById('back-to-home-btn').textContent = langData.scoreScreen.backToHome;
+    }
+}
+
+        let currentLanguage = "zh";
+        window.addEventListener('load', function() {
+    updateInterfaceText();
+});
+
+        // 语言按钮事件
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentLanguage = this.dataset.lang;
+                const langData = languageData[currentLanguage];
+                updateInterfaceText();
+                startBtn.textContent = langData.startBtn;
+                checkAnswerBtn.textContent = langData.checkAnswerBtn;
+                updateInterfaceText(currentLanguage); // 更新所有界面文本
+
+                if (gameScreen.style.display === 'block') {
+                    draggableDescriptions.innerHTML = '';
+                    createDraggableDescriptions();
+                }
+            });
+        });
+        
+        // 开始游戏按钮事件
+        startBtn.addEventListener('click', function() {
+            currentStudentName = studentNameInput.value.trim();
+            
+            if (currentStudentName === '') {
+                nameError.style.visibility = 'visible';
+                studentNameInput.focus();
+                return;
+            }
+            
+            nameError.style.visibility = 'hidden';
+            homeScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            const instructions = languageData[currentLanguage].instructions;
+            document.querySelector('#instructions-content h2').textContent = instructions.title;
+            document.querySelector('#instructions-content ol').innerHTML = 
+                instructions.steps.map(step => `<li>${step}</li>`).join('');
+            document.getElementById('understand-btn').textContent = instructions.button;
+            
+            instructionsModal.style.display = 'flex'; // 显示玩法说明
+        });
+        
+        // 明白按钮事件
+        understandBtn.addEventListener('click', function() {
+            instructionsModal.style.display = 'none'; // 隐藏玩法说明
+            initGame(); // 开始游戏
+        });
+        
+        // 再玩一次按钮事件
+        playAgainBtn.addEventListener('click', function() {
+            scoreScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            
+            // 重置游戏
+            resetGame();
+        });
+        
+        // 返回首页按钮事件
+        backToHomeBtn.addEventListener('click', function() {
+            scoreScreen.style.display = 'none';
+    homeScreen.style.display = 'flex'; // 确保使用 flex 布局
+    homeScreen.style.flexDirection = 'column'; // 明确指定方向
+    homeScreen.style.justifyContent = 'flex-start'; // 重置对齐方式
+    homeScreen.style.alignItems = 'center'; // 重置对齐方式
+    homeScreen.style.paddingTop = '53vh'; // 确保顶部间距
+
+    void homeScreen.offsetWidth;
+            
+            // 清空姓名输入
+            studentNameInput.value = '';
+        });
+        
+        // 其他按钮事件
+        checkAnswerBtn.addEventListener('click', checkAnswer);
+        playBtn.addEventListener('click', () => bgMusic.play());
+        pauseBtn.addEventListener('click', () => bgMusic.pause());
+        homePlayBtn.addEventListener('click', () => bgMusic.play());
+        homePauseBtn.addEventListener('click', () => bgMusic.pause());
+        bgMusic.pause();
+    </script>
+</body>
+</html>
+
+
